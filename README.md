@@ -38,13 +38,42 @@ The research numbers below come from historical BGE embeddings and local answer/
 runs. They are not official leaderboard scores and do not establish a v4 quality gain.
 The v4 evidence establishes integration and contract behavior, and a small v4 check of the
 explicit-update mechanism. No benchmark data or gold answers are bundled with, or consulted
-by, the service. Platform Smokes have been run (three, on 2026-10-04 and 2026-10-05); the
-official Full has **not** started.
+by, the service. Official results are in the next section.
 
 **One sentence:** memories are stored twice — as verbatim timestamped turns and as atomic
 first-person facts — and retrieval asks the log the question *the user themselves would ask*
 ("Did I tell you about …?"), because matching the log's own first-person register is worth more
 at retrieval time than any amount of query rewriting in the question's register.
+
+## Official results (Agent Memory Leaderboard, open-source textual)
+
+| | Cycle 1 (Aug 2026, 50 entries) | Cycle 2 (Nov 2026, 89 entries, version V1.1b) |
+|---|---|---|
+| **D3 — deletion, forgetting & suppression** (sub-metric) | 5.26, #33 | **38.83, #1** (next best 35.14) |
+| **G — in-context learning, rules & workflow execution** (category) | 29.66, #3 | **60.56, #3** |
+| Overall | 44.84, #3 | 57.26, #44 |
+
+**The D3 story.** In Cycle 1, D3 was one of our weakest sub-metrics: 5.26, below the field median
+of 6.14. For Cycle 2 we added the explicit-update mechanism ("Explicit updates" below), which
+stops returning values the user has replaced or corrected. We also tried three forget-specific
+changes (withholding forgotten items, returning the "please forget" turn first, and tagging it);
+none passed its tests, so none shipped. V1.1b finished first of 89 on D3.
+
+We have not isolated how much of the gain comes from the update mechanism. Scoring also changed
+between cycles (the field median rose from 6.14 to 12.12), so compare ranks rather than raw scores.
+
+**Why the overall rank fell.** We put our effort into low-weight areas: value updates, forgetting
+and time-scoped questions. Fact recall (A) and multi-hop reasoning (B) got little work, and they
+carry most of the overall score: roughly 44% and 19%, against about 8% for all of memory governance
+(D), which includes D3. These weights are our estimate, fitted from the public scores. We finished
+#52 on A and #46 on B, and that is where most of the lost points are.
+
+**Sources.** Category and overall scores are on the public pages:
+[Cycle 1](https://agentmemories.ai/results/cycle-1/),
+[Cycle 2](https://agentmemories.ai/results/cycle-2/). Sub-metrics such as D3 are in the data files
+behind them: [Cycle 1 JSON](https://agentmemories.ai/static/cycle1-academic-textual.json)
+(category `D3`) and [Cycle 2 data](https://agentmemories.ai/static/cycle2-display.js) (board
+`academic-textual`, `metric_id` `D3`). Ranks were computed from these files on 2026-12-24.
 
 ---
 
